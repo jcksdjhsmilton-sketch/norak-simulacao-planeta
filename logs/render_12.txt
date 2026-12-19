@@ -1,0 +1,8 @@
+START 14:19:00 cap=12 1920x1080@30 preview=0 voz=pt-BR-AntonioNeural
+[12_primeiras_florestas] narração 50.9s, vídeo 56.4s
+  frame 0/1693 (0%) 17s
+  frame 600/1693 (35%) 38s
+  frame 1200/1693 (71%) 63s
+[12_primeiras_florestas] OK out/12_primeiras_florestas.mp4 em 78s (9.2 MB)
+EXIT 0 14:20:20
+-rw-r--r-- 1 runner runner 9160451 Dec 19 14:20 out/12_primeiras_florestas.mp4
