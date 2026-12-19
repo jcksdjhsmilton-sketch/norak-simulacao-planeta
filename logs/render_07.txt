@@ -1,0 +1,9 @@
+START 14:16:06 cap=07 1920x1080@30 preview=0 voz=pt-BR-AntonioNeural
+[07_cinco_grupos] narração 57.7s, vídeo 64.7s
+  frame 0/1942 (0%) 19s
+  frame 600/1942 (31%) 58s
+  frame 1200/1942 (62%) 99s
+  frame 1800/1942 (93%) 140s
+[07_cinco_grupos] OK out/07_cinco_grupos.mp4 em 150s (12.6 MB)
+EXIT 0 14:18:37
+-rw-r--r-- 1 runner runner 12569398 Dec 19 14:18 out/07_cinco_grupos.mp4
