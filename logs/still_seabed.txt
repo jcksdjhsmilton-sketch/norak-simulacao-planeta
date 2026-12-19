@@ -1,0 +1,11 @@
+  File "blender/nk.py", line 1005
+    imgs = {k: n.image for k, n in ("c", ncol), ("e", nem), ("r", nro)} if False else {"c": ncol.image, "e": nem.image, "r": nro.image, "cl": cim.image}
+                                              ^
+SyntaxError: invalid syntax
+  File "/home/runner/work/norak-simulacao-planeta/norak-simulacao-planeta/blender/nk.py", line 1005
+    imgs = {k: n.image for k, n in ("c", ncol), ("e", nem), ("r", nro)} if False else {"c": ncol.image, "e": nem.image, "r": nro.image, "cl": cim.image}
+                                              ^
+SyntaxError: invalid syntax
+Blender 5.0.1
+
+ls: cannot access 'out/s/seabed_frames': No such file or directory
