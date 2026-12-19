@@ -1,0 +1,9 @@
+START 14:16:09 cap=02 1920x1080@30 preview=0 voz=pt-BR-AntonioNeural
+[02_planeta_norak] narração 64.9s, vídeo 71.2s
+  frame 0/2137 (0%) 24s
+  frame 600/2137 (28%) 60s
+  frame 1200/2137 (56%) 96s
+  frame 1800/2137 (84%) 135s
+[02_planeta_norak] OK out/02_planeta_norak.mp4 em 155s (31.2 MB)
+EXIT 0 14:18:45
+-rw-r--r-- 1 runner runner 31193115 Dec 19 14:18 out/02_planeta_norak.mp4
