@@ -1,0 +1,8 @@
+START 14:16:11 cap=01 1920x1080@30 preview=0 voz=pt-BR-AntonioNeural
+[01_bicho_do_fim] narração 38.1s, vídeo 42.9s
+  frame 0/1287 (0%) 18s
+  frame 600/1287 (47%) 49s
+  frame 1200/1287 (93%) 91s
+[01_bicho_do_fim] OK out/01_bicho_do_fim.mp4 em 97s (14.0 MB)
+EXIT 0 14:17:50
+-rw-r--r-- 1 runner runner 13961493 Dec 19 14:17 out/01_bicho_do_fim.mp4
