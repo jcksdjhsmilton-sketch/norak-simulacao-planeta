@@ -1,0 +1,7 @@
+START 14:20:50 cap=16 1920x1080@30 preview=0 voz=pt-BR-AntonioNeural
+[16_roleta_raio] narração 32.1s, vídeo 36.1s
+  frame 0/1083 (0%) 17s
+  frame 600/1083 (55%) 64s
+[16_roleta_raio] OK out/16_roleta_raio.mp4 em 102s (13.0 MB)
+EXIT 0 14:22:34
+-rw-r--r-- 1 runner runner 12965216 Dec 19 14:22 out/16_roleta_raio.mp4
