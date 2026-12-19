@@ -1,0 +1,8 @@
+START 14:18:40 cap=10 1920x1080@30 preview=0 voz=pt-BR-AntonioNeural
+[10_roleta_asteroide] narração 44.8s, vídeo 50.4s
+  frame 0/1511 (0%) 19s
+  frame 600/1511 (40%) 62s
+  frame 1200/1511 (79%) 110s
+[10_roleta_asteroide] OK out/10_roleta_asteroide.mp4 em 138s (11.7 MB)
+EXIT 0 14:21:00
+-rw-r--r-- 1 runner runner 11656578 Dec 19 14:21 out/10_roleta_asteroide.mp4
