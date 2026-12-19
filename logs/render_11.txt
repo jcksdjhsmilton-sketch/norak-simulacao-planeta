@@ -1,0 +1,8 @@
+START 14:18:48 cap=11 1920x1080@30 preview=0 voz=pt-BR-AntonioNeural
+[11_vida_sai_da_agua] narração 46.9s, vídeo 52.4s
+  frame 0/1572 (0%) 19s
+  frame 600/1572 (38%) 61s
+  frame 1200/1572 (76%) 88s
+[11_vida_sai_da_agua] OK out/11_vida_sai_da_agua.mp4 em 103s (14.5 MB)
+EXIT 0 14:20:33
+-rw-r--r-- 1 runner runner 14524493 Dec 19 14:20 out/11_vida_sai_da_agua.mp4
