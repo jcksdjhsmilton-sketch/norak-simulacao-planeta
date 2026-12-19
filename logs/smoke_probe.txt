@@ -1,0 +1,13 @@
+python 3.12.16
+edge-tts 7.4.2
+numpy 2.5.5
+scipy 1.18.1
+opencv-python-headless 5.1.0.95
+pillow 13.0.0
+.. ass               V->V       Render ASS subtitles onto input video using the libass library.
+22 fontes DejaVu
+VOZES pt-BR:
+   pt-BR-FranciscaNeural Female
+   pt-BR-AntonioNeural Male
+amostra ok: pt-BR-AntonioNeural 66816 bytes
+SPEECHMA site: 200

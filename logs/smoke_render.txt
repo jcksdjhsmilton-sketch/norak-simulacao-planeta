@@ -1,0 +1,4 @@
+[03_vida_no_fundo] narração 83.8s, vídeo 90.8s
+  frame 0/360 (0%) 19s
+[03_vida_no_fundo] OK out/03_vida_no_fundo.mp4 em 33s (2.6 MB)
+-rw-r--r-- 1 runner runner 2623323 Dec 19 14:13 out/03_vida_no_fundo.mp4
