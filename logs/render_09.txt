@@ -1,0 +1,8 @@
+START 14:18:30 cap=09 1920x1080@30 preview=0 voz=pt-BR-AntonioNeural
+[09_corrida_armamentista] narração 39.9s, vídeo 44.7s
+  frame 0/1342 (0%) 17s
+  frame 600/1342 (45%) 55s
+  frame 1200/1342 (89%) 93s
+[09_corrida_armamentista] OK out/09_corrida_armamentista.mp4 em 101s (12.8 MB)
+EXIT 0 14:20:12
+-rw-r--r-- 1 runner runner 12783949 Dec 19 14:20 out/09_corrida_armamentista.mp4
