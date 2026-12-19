@@ -1,0 +1,7 @@
+START 14:19:18 cap=13 1920x1080@30 preview=0 voz=pt-BR-AntonioNeural
+[13_continentes] narração 34.8s, vídeo 39.6s
+  frame 0/1187 (0%) 14s
+  frame 600/1187 (51%) 51s
+[13_continentes] OK out/13_continentes.mp4 em 74s (13.0 MB)
+EXIT 0 14:20:33
+-rw-r--r-- 1 runner runner 13009128 Dec 19 14:20 out/13_continentes.mp4
