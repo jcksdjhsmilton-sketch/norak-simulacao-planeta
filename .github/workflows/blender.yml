@@ -26,10 +26,12 @@ jobs:
               blender -b -P blender/probe.py -- cycles "logs/b_cycles_${which}.png" $which 2>&1 | grep -E 'RENDER|Error|Traceback|error' || true
               xvfb-run -a blender -b -P blender/probe.py -- eevee "logs/b_eevee_${which}.png" $which 2>&1 | grep -E 'RENDER|Error|Traceback|error' || true
             done
+            for f in logs/b_*.png; do ffmpeg -v error -y -i "$f" -vf scale=900:-1 -q:v 4 "${f%.png}.jpg"; done
+            rm -f logs/b_*.png
             ls -la logs
           } 2>&1 | tee logs/blender_probe.txt
       - name: Publicar logs
         if: always()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: bash tools/pushlog.sh logs/blender_probe.txt logs/b_cycles_planet.png logs/b_cycles_creature.png logs/b_eevee_planet.png logs/b_eevee_creature.png
+        run: bash tools/pushlog.sh logs/blender_probe.txt logs/b_cycles_planet.jpg logs/b_cycles_creature.jpg logs/b_eevee_planet.jpg logs/b_eevee_creature.jpg
