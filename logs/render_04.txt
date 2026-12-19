@@ -1,0 +1,8 @@
+START 14:16:13 cap=04 1920x1080@30 preview=0 voz=pt-BR-AntonioNeural
+[04_mar_roxo] narração 45.3s, vídeo 50.1s
+  frame 0/1503 (0%) 19s
+  frame 600/1503 (40%) 64s
+  frame 1200/1503 (80%) 104s
+[04_mar_roxo] OK out/04_mar_roxo.mp4 em 124s (14.8 MB)
+EXIT 0 14:18:18
+-rw-r--r-- 1 runner runner 14793406 Dec 19 14:18 out/04_mar_roxo.mp4
