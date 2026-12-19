@@ -1,0 +1,7 @@
+START 14:19:22 cap=14 1920x1080@30 preview=0 voz=pt-BR-AntonioNeural
+[14_roleta_supervulcao] narração 34.3s, vídeo 39.1s
+  frame 0/1172 (0%) 12s
+  frame 600/1172 (51%) 54s
+[14_roleta_supervulcao] OK out/14_roleta_supervulcao.mp4 em 83s (15.2 MB)
+EXIT 0 14:20:46
+-rw-r--r-- 1 runner runner 15185964 Dec 19 14:20 out/14_roleta_supervulcao.mp4
