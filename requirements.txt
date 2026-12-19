@@ -1,0 +1,5 @@
+numpy
+scipy
+opencv-python-headless
+pillow
+edge-tts>=7.0.0
