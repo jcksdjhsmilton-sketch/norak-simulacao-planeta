@@ -1,0 +1,8 @@
+START 14:16:17 cap=06 1920x1080@30 preview=0 voz=pt-BR-AntonioNeural
+[06_primeiros_corpos] narração 49.6s, vídeo 55.1s
+  frame 0/1653 (0%) 16s
+  frame 600/1653 (36%) 51s
+  frame 1200/1653 (73%) 87s
+[06_primeiros_corpos] OK out/06_primeiros_corpos.mp4 em 112s (11.5 MB)
+EXIT 0 14:18:11
+-rw-r--r-- 1 runner runner 11457461 Dec 19 14:18 out/06_primeiros_corpos.mp4
