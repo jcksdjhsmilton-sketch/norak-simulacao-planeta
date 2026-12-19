@@ -1,0 +1,9 @@
+START 14:21:23 cap=17 1920x1080@30 preview=0 voz=pt-BR-AntonioNeural
+[17_o_fim] narração 66.9s, vídeo 78.2s
+  frame 0/2346 (0%) 28s
+  frame 600/2346 (26%) 58s
+  frame 1200/2346 (51%) 86s
+  frame 1800/2346 (77%) 130s
+[17_o_fim] OK out/17_o_fim.mp4 em 151s (22.3 MB)
+EXIT 0 14:23:55
+-rw-r--r-- 1 runner runner 22291389 Dec 19 14:23 out/17_o_fim.mp4
