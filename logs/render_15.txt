@@ -1,0 +1,8 @@
+START 14:20:01 cap=15 1920x1080@30 preview=0 voz=pt-BR-AntonioNeural
+[15_bola_de_neve] narração 49.5s, vídeo 54.3s
+  frame 0/1630 (0%) 21s
+  frame 600/1630 (37%) 47s
+  frame 1200/1630 (74%) 74s
+[15_bola_de_neve] OK out/15_bola_de_neve.mp4 em 95s (12.4 MB)
+EXIT 0 14:21:37
+-rw-r--r-- 1 runner runner 12443669 Dec 19 14:21 out/15_bola_de_neve.mp4
