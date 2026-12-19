@@ -1,0 +1,9 @@
+START 14:16:04 cap=08 1920x1080@30 preview=0 voz=pt-BR-AntonioNeural
+[08_um_dia_no_recife] narração 65.2s, vídeo 70.7s
+  frame 0/2121 (0%) 20s
+  frame 600/2121 (28%) 43s
+  frame 1200/2121 (57%) 66s
+  frame 1800/2121 (85%) 89s
+[08_um_dia_no_recife] OK out/08_um_dia_no_recife.mp4 em 101s (13.3 MB)
+EXIT 0 14:17:46
+-rw-r--r-- 1 runner runner 13321588 Dec 19 14:17 out/08_um_dia_no_recife.mp4
