@@ -1,14 +1,14 @@
 Blender 5.0.1
 4
-RENDER cycles planet: 36.5s -> logs/b_cycles_planet.png
-RENDER eevee planet: 35.9s -> logs/b_eevee_planet.png
-RENDER cycles creature: 37.0s -> logs/b_cycles_creature.png
-RENDER eevee creature: 34.6s -> logs/b_eevee_creature.png
-total 5904
-drwxr-xr-x 2 runner runner    4096 Dec 19 21:47 .
-drwxr-xr-x 9 runner runner    4096 Dec 19 21:45 ..
--rw-r--r-- 1 runner runner 1487211 Dec 19 21:46 b_cycles_creature.png
--rw-r--r-- 1 runner runner 1661363 Dec 19 21:45 b_cycles_planet.png
--rw-r--r-- 1 runner runner  905771 Dec 19 21:47 b_eevee_creature.png
--rw-r--r-- 1 runner runner 1967559 Dec 19 21:46 b_eevee_planet.png
--rw-r--r-- 1 runner runner     244 Dec 19 21:47 blender_probe.txt
+RENDER cycles planet: 35.7s -> logs/b_cycles_planet.png
+RENDER eevee planet: 33.4s -> logs/b_eevee_planet.png
+RENDER cycles creature: 36.8s -> logs/b_cycles_creature.png
+RENDER eevee creature: 33.2s -> logs/b_eevee_creature.png
+total 380
+drwxr-xr-x 2 runner runner   4096 Dec 19 21:53 .
+drwxr-xr-x 9 runner runner   4096 Dec 19 21:50 ..
+-rw-r--r-- 1 runner runner  34832 Dec 19 21:53 b_cycles_creature.jpg
+-rw-r--r-- 1 runner runner 150459 Dec 19 21:53 b_cycles_planet.jpg
+-rw-r--r-- 1 runner runner  26996 Dec 19 21:53 b_eevee_creature.jpg
+-rw-r--r-- 1 runner runner 159471 Dec 19 21:53 b_eevee_planet.jpg
+-rw-r--r-- 1 runner runner    244 Dec 19 21:53 blender_probe.txt
