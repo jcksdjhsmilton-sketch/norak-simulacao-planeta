@@ -1,6 +1,10 @@
-START 14:13:10 cap=03 1280x720@30 preview=12 voz=pt-BR-AntonioNeural
+START 14:16:19 cap=03 1920x1080@30 preview=0 voz=pt-BR-AntonioNeural
 [03_vida_no_fundo] narração 83.8s, vídeo 90.8s
-  frame 0/360 (0%) 11s
-[03_vida_no_fundo] OK out/03_vida_no_fundo.mp4 em 30s (2.6 MB)
-EXIT 0 14:13:42
--rw-r--r-- 1 runner runner 2619860 Dec 19 14:13 out/03_vida_no_fundo.mp4
+  frame 0/2724 (0%) 9s
+  frame 600/2724 (22%) 48s
+  frame 1200/2724 (44%) 98s
+  frame 1800/2724 (66%) 146s
+  frame 2400/2724 (88%) 198s
+[03_vida_no_fundo] OK out/03_vida_no_fundo.mp4 em 227s (26.7 MB)
+EXIT 0 14:20:07
+-rw-r--r-- 1 runner runner 26740046 Dec 19 14:20 out/03_vida_no_fundo.mp4
