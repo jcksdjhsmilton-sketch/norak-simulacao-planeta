@@ -1,0 +1,35 @@
+name: blender
+on:
+  push:
+    paths: ['triggers/blender.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Blender
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender xvfb ffmpeg
+          blender --version | head -2
+      - name: Renders de teste
+        run: |
+          mkdir -p logs
+          {
+            blender --version | head -1
+            nproc
+            for which in planet creature; do
+              blender -b -P blender/probe.py -- cycles "logs/b_cycles_${which}.png" $which 2>&1 | grep -E 'RENDER|Error|Traceback|error' || true
+              xvfb-run -a blender -b -P blender/probe.py -- eevee "logs/b_eevee_${which}.png" $which 2>&1 | grep -E 'RENDER|Error|Traceback|error' || true
+            done
+            ls -la logs
+          } 2>&1 | tee logs/blender_probe.txt
+      - name: Publicar logs
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash tools/pushlog.sh logs/blender_probe.txt logs/b_cycles_planet.png logs/b_cycles_creature.png logs/b_eevee_planet.png logs/b_eevee_creature.png

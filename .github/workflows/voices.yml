@@ -1,0 +1,36 @@
+name: voices
+on:
+  push:
+    paths: ['triggers/voices.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependências
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng curl
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install kokoro soundfile piper-tts edge-tts numpy
+      - name: Gerar amostras
+        run: |
+          mkdir -p logs
+          python tools/voices.py 2>&1 | tee logs/voices.txt
+      - name: Publicar amostras no Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "vozes-${{ github.run_number }}" out/voices/*.mp3 --title "Amostras de voz (${{ github.run_number }})" --notes "Mesmo texto, vozes diferentes." || true
+      - name: Publicar logs
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash tools/pushlog.sh logs/voices.txt
