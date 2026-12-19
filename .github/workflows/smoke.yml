@@ -1,0 +1,43 @@
+name: smoke
+on:
+  push:
+    paths: ['triggers/smoke.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Dependências
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -r requirements.txt
+      - name: Sondar vozes e ambiente
+        run: |
+          mkdir -p logs
+          python tools/probe.py 2>&1 | tee logs/smoke_probe.txt
+      - name: Render de teste (cap. 3, 12 s, 720p, voz real)
+        run: |
+          export NORAK_W=1280 NORAK_H=720 NORAK_FPS=30 NORAK_CACHE=cache/tts PYTHONUNBUFFERED=1
+          python -m norak.build 03 --preview 12 2>&1 | tee logs/smoke_render.txt
+          ls -la out/*.mp4 | tee -a logs/smoke_render.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke
+          path: |
+            out/*.mp4
+            out/voices/*.mp3
+      - name: Publicar logs
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash tools/pushlog.sh logs/smoke_probe.txt logs/smoke_render.txt

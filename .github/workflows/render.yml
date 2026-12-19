@@ -1,0 +1,82 @@
+name: render
+on:
+  push:
+    paths: ['triggers/render.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      chapters: ${{ steps.p.outputs.chapters }}
+      final: ${{ steps.p.outputs.final }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 - <<'PYEOF'
+          import json, os
+          c = json.load(open('triggers/render.json'))
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write('chapters=' + json.dumps(c['chapters']) + '\n')
+              f.write('final=' + ('true' if c.get('final') else 'false') + '\n')
+          PYEOF
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        chapter: ${{ fromJSON(needs.plan.outputs.chapters) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Dependências
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -r requirements.txt
+      - name: Renderizar capítulo
+        run: bash tools/run_chapter.sh "${{ matrix.chapter }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cap-${{ matrix.chapter }}
+          path: out/*.mp4
+          if-no-files-found: warn
+      - name: Publicar log
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash tools/pushlog.sh "logs/render_${{ matrix.chapter }}.txt"
+  assemble:
+    needs: [plan, render]
+    if: ${{ needs.plan.outputs.final == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - name: Juntar capítulos
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          ls -R parts | head -50
+          find parts -name '*.mp4' | sort | sed "s|^|file '$PWD/|; s|$|'|" > list.txt
+          cat list.txt
+          ffmpeg -v error -y -f concat -safe 0 -i list.txt -c copy norak_5-5_bilhoes_de_anos.mp4
+          ls -la norak_5-5_bilhoes_de_anos.mp4
+      - name: Publicar no Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "v${{ github.run_number }}" norak_5-5_bilhoes_de_anos.mp4 \
+            --title "Simulei um Planeta por 5,5 Bilhões de Anos (build ${{ github.run_number }})" \
+            --notes "Vídeo final renderizado no GitHub Actions."
