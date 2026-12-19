@@ -1,0 +1,6 @@
+START 14:13:10 cap=03 1280x720@30 preview=12 voz=pt-BR-AntonioNeural
+[03_vida_no_fundo] narração 83.8s, vídeo 90.8s
+  frame 0/360 (0%) 11s
+[03_vida_no_fundo] OK out/03_vida_no_fundo.mp4 em 30s (2.6 MB)
+EXIT 0 14:13:42
+-rw-r--r-- 1 runner runner 2619860 Dec 19 14:13 out/03_vida_no_fundo.mp4
