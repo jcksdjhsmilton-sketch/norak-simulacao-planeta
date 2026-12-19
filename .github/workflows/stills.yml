@@ -1,0 +1,44 @@
+name: stills
+on:
+  push:
+    paths: ['triggers/stills.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  still:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        name: [planet_a, planet_ring, micro, vent, seabed, land, night]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Dependências
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender ffmpeg
+          pip install numpy scipy opencv-python-headless pillow
+      - name: Render
+        run: |
+          mkdir -p logs out
+          python blender/stills.py out/s
+          N=${{ matrix.name }}
+          {
+            python -m py_compile blender/nk.py && echo compile-ok
+            if [[ $N == planet* ]]; then python blender/planet_tex.py out/s/$N.json; fi
+            blender -b -P blender/nk.py -- out/s/$N.json 2>&1 | grep -vE '^(Warning|Blender quit|Read |Info:|Fra:)' | tail -40
+            ls out/s/${N}_frames || true
+          } 2>&1 | tee logs/still_$N.txt
+          f=$(ls out/s/${N}_frames/f_*.png | head -1)
+          ffmpeg -v error -y -i "$f" -vf scale=900:-1 -q:v 4 logs/still_$N.jpg
+      - name: Publicar
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash tools/pushlog.sh logs/still_${{ matrix.name }}.txt logs/still_${{ matrix.name }}.jpg
