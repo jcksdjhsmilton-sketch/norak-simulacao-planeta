@@ -1,0 +1,9 @@
+START 14:16:10 cap=05 1920x1080@30 preview=0 voz=pt-BR-AntonioNeural
+[05_planeta_enferruja] narração 60.3s, vídeo 66.6s
+  frame 0/1998 (0%) 21s
+  frame 600/1998 (30%) 60s
+  frame 1200/1998 (60%) 97s
+  frame 1800/1998 (90%) 141s
+[05_planeta_enferruja] OK out/05_planeta_enferruja.mp4 em 154s (21.1 MB)
+EXIT 0 14:18:45
+-rw-r--r-- 1 runner runner 21142601 Dec 19 14:18 out/05_planeta_enferruja.mp4
